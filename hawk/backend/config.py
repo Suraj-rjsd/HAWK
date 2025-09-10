@@ -1,5 +1,10 @@
+from flask import Flask, jsonify
+from pymongo import MongoClient
+from dotenv import load_dotenv
 import os
 from datetime import timedelta
+
+load_dotenv()
 
 class Config:
     # Flask Configuration
@@ -8,7 +13,7 @@ class Config:
     JWT_ACCESS_TOKEN_EXPIRES = timedelta(hours=24)
     
     # MongoDB Configuration
-    MONGODB_URI = os.environ.get('MONGODB_URI') or 'mongodb://localhost:27017/bomb_threat_db'
+    MONGODB_URI = os.getenv('MONGODB_URI') 
     MONGODB_DB = 'bomb_threat_db'
     
     # AI Model Configuration

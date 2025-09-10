@@ -1,8 +1,210 @@
-# HaWk - AI-Powered Bomb Threat Detection and Response System
+# HAWK - AI-Powered Bomb Threat Detection and Response System
 
 A comprehensive full-stack web application that integrates AI models to identify, analyze, and manage potential bomb threats in real-time. The system features a public-facing threat detection interface and a secure dashboard for authorized response personnel.
 
-## 🚀 Features
+## 🏗️ Ideal Project Structure
+
+```
+hawk/
+├── README.md                          # Project documentation
+├── LICENSE                            # Project license
+├── .gitignore                         # Git ignore rules
+├── .env.example                       # Environment variables template
+├── docker-compose.yml                 # Docker orchestration
+├── docker-compose.dev.yml             # Development environment
+├── requirements.txt                   # Python dependencies (root level)
+├── package.json                       # Node.js dependencies (root level)
+├── start.sh                           # Unix startup script
+├── start.bat                          # Windows startup script
+│
+├── docs/                              # Documentation
+│   ├── API.md                         # API documentation
+│   ├── DEPLOYMENT.md                  # Deployment guide
+│   ├── DEVELOPMENT.md                 # Development setup
+│   ├── SECURITY.md                    # Security guidelines
+│   └── CONTRIBUTING.md                # Contribution guidelines
+│
+├── backend/                           # Flask Backend API
+│   ├── app.py                         # Main Flask application
+│   ├── config.py                      # Configuration settings
+│   ├── requirements.txt               # Python dependencies
+│   ├── .env.example                   # Environment variables
+│   ├── run.py                         # Application entry point
+│   │
+│   ├── api/                           # API routes
+│   │   ├── __init__.py
+│   │   ├── auth.py                    # Authentication endpoints
+│   │   ├── threats.py                 # Threat management endpoints
+│   │   ├── users.py                   # User management endpoints
+│   │   └── alerts.py                  # Alert system endpoints
+│   │
+│   ├── models/                        # Data models
+│   │   ├── __init__.py
+│   │   ├── user.py                    # User model
+│   │   ├── threat.py                  # Threat model
+│   │   ├── alert.py                   # Alert model
+│   │   └── database.py                # Database connection
+│   │
+│   ├── services/                      # Business logic
+│   │   ├── __init__.py
+│   │   ├── ai_service.py              # AI model integration
+│   │   ├── alert_service.py           # Alert system logic
+│   │   ├── data_ingestion.py          # Data scraping service
+│   │   └── auth_service.py            # Authentication logic
+│   │
+│   ├── utils/                         # Utility functions
+│   │   ├── __init__.py
+│   │   ├── validators.py              # Input validation
+│   │   ├── helpers.py                 # Helper functions
+│   │   └── decorators.py              # Custom decorators
+│   │
+│   ├── tests/                         # Backend tests
+│   │   ├── __init__.py
+│   │   ├── test_auth.py
+│   │   ├── test_threats.py
+│   │   ├── test_ai_service.py
+│   │   └── conftest.py                # Test configuration
+│   │
+│   └── migrations/                    # Database migrations
+│       ├── __init__.py
+│       └── versions/
+│
+├── frontend/                          # React Frontend
+│   ├── public/
+│   │   ├── index.html
+│   │   ├── favicon.ico
+│   │   └── manifest.json
+│   │
+│   ├── src/
+│   │   ├── index.js                   # Application entry point
+│   │   ├── index.css                  # Global styles
+│   │   ├── App.jsx                    # Main application component
+│   │   │
+│   │   ├── components/                # Reusable components
+│   │   │   ├── common/
+│   │   │   │   ├── Header.jsx
+│   │   │   │   ├── Footer.jsx
+│   │   │   │   ├── Loading.jsx
+│   │   │   │   └── ErrorBoundary.jsx
+│   │   │   ├── auth/
+│   │   │   │   ├── LoginForm.jsx
+│   │   │   │   ├── RegisterForm.jsx
+│   │   │   │   └── OTPVerification.jsx
+│   │   │   ├── threats/
+│   │   │   │   ├── ThreatCard.jsx
+│   │   │   │   ├── ThreatList.jsx
+│   │   │   │   ├── ThreatForm.jsx
+│   │   │   │   └── ThreatDetails.jsx
+│   │   │   └── dashboard/
+│   │   │       ├── Dashboard.jsx
+│   │   │       ├── StatsPanel.jsx
+│   │   │       └── AlertSettings.jsx
+│   │   │
+│   │   ├── pages/                     # Page components
+│   │   │   ├── HomePage.jsx
+│   │   │   ├── LoginPage.jsx
+│   │   │   ├── DashboardPage.jsx
+│   │   │   └── NotFoundPage.jsx
+│   │   │
+│   │   ├── hooks/                     # Custom React hooks
+│   │   │   ├── useAuth.js
+│   │   │   ├── useThreats.js
+│   │   │   └── useAlerts.js
+│   │   │
+│   │   ├── services/                  # API services
+│   │   │   ├── api.js                 # Base API configuration
+│   │   │   ├── authService.js
+│   │   │   ├── threatService.js
+│   │   │   └── alertService.js
+│   │   │
+│   │   ├── context/                   # React Context
+│   │   │   ├── AuthContext.js
+│   │   │   └── ThreatContext.js
+│   │   │
+│   │   ├── utils/                     # Utility functions
+│   │   │   ├── constants.js
+│   │   │   ├── helpers.js
+│   │   │   └── validators.js
+│   │   │
+│   │   └── styles/                    # Styling
+│   │       ├── globals.css
+│   │       ├── components.css
+│   │       └── themes/
+│   │           ├── cyberpunk.css
+│   │           └── dark.css
+│   │
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── tailwind.config.js
+│   ├── postcss.config.js
+│   └── .env.example
+│
+├── ai_models/                         # AI/ML Models and Data
+│   ├── bomb_threat_detection/
+│   │   ├── models/
+│   │   │   ├── bomb_detection_model.h5
+│   │   │   ├── tokenizer.pkl
+│   │   │   └── model_metadata.json
+│   │   ├── data/
+│   │   │   ├── training/
+│   │   │   ├── validation/
+│   │   │   └── synthetic_complex_bomb_threats.csv
+│   │   ├── notebooks/
+│   │   │   ├── experiments.ipynb
+│   │   │   ├── prediction.ipynb
+│   │   │   └── model_training.ipynb
+│   │   ├── src/
+│   │   │   ├── model_loader.py
+│   │   │   ├── preprocessor.py
+│   │   │   └── predictor.py
+│   │   ├── requirements.txt
+│   │   └── README.md
+│   │
+│   └── shared/                        # Shared AI utilities
+│       ├── __init__.py
+│       ├── model_interface.py
+│       └── prediction_utils.py
+│
+├── infrastructure/                    # Infrastructure as Code
+│   ├── docker/
+│   │   ├── Dockerfile.backend
+│   │   ├── Dockerfile.frontend
+│   │   └── Dockerfile.nginx
+│   │
+│   ├── kubernetes/                    # K8s manifests
+│   │   ├── namespace.yaml
+│   │   ├── backend-deployment.yaml
+│   │   ├── frontend-deployment.yaml
+│   │   └── ingress.yaml
+│   │
+│   └── terraform/                     # Infrastructure provisioning
+│       ├── main.tf
+│       ├── variables.tf
+│       └── outputs.tf
+│
+├── scripts/                           # Utility scripts
+│   ├── setup.sh                       # Initial setup script
+│   ├── deploy.sh                      # Deployment script
+│   ├── backup.sh                      # Database backup script
+│   └── migrate.py                     # Database migration script
+│
+├── monitoring/                        # Monitoring and logging
+│   ├── prometheus/
+│   │   └── prometheus.yml
+│   ├── grafana/
+│   │   └── dashboards/
+│   └── logs/
+│       ├── .gitkeep
+│       └── logrotate.conf
+│
+└── legacy/                            # Legacy components (to be refactored)
+    ├── hawk/
+    │   ├── acm/                       # Legacy ACM component
+    │   └── bomb_threat_detection/     # Legacy detection app
+    └── README.md                      # Legacy documentation
+```
+
+## 🚀 Key Features
 
 - **Real-time Threat Detection**: AI-powered analysis of messages for potential bomb threats
 - **Multi-source Data Ingestion**: Automated monitoring of Twitter, Telegram, Email, and other channels
@@ -11,29 +213,29 @@ A comprehensive full-stack web application that integrates AI models to identify
 - **User Authentication**: JWT-based authentication with OTP verification
 - **Modern UI**: Cyberpunk-themed interface with real-time updates
 
-## 🏗️ Architecture
+## 🏗️ Architecture Overview
 
 ### Backend (Flask)
-- **app.py**: Main Flask application with API endpoints
-- **config.py**: Configuration variables and settings
-- **models.py**: MongoDB connection and data models
-- **auth.py**: User authentication and OTP logic
-- **data_ingestion.py**: Automated data scraping and monitoring
-- **ai_interface.py**: AI model integration and threat prediction
-- **alert_system.py**: SMS and voice call alert functionality
+- **Modular Structure**: Organized into API routes, services, models, and utilities
+- **Service Layer**: Business logic separated from API endpoints
+- **Database Models**: MongoDB integration with proper data modeling
+- **Authentication**: JWT-based auth with OTP verification
+- **AI Integration**: Modular AI service for threat detection
 
 ### Frontend (React)
-- **Single-file Architecture**: All components in App.jsx
-- **TailwindCSS**: Modern styling with cyberpunk theme
-- **Real-time Updates**: Polling-based threat data updates
-- **Responsive Design**: Mobile-friendly interface
+- **Component-Based**: Reusable components organized by feature
+- **Custom Hooks**: Encapsulated logic for API interactions
+- **Context Management**: Global state management for auth and threats
+- **Service Layer**: Centralized API communication
+- **Responsive Design**: Mobile-friendly cyberpunk interface
 
-### Database (MongoDB)
-- **Threats Collection**: Stores all detected threats with AI analysis
-- **Users Collection**: User accounts and preferences
-- **Alerts Collection**: Alert configuration and history
+### AI/ML Models
+- **Dedicated Directory**: Separate organization for AI models and data
+- **Model Management**: Versioned models with metadata
+- **Training Data**: Organized datasets for model training
+- **Notebooks**: Jupyter notebooks for experimentation
 
-## 🛠️ Installation & Setup
+## 🛠️ Quick Start
 
 ### Prerequisites
 - Python 3.8+
@@ -41,87 +243,108 @@ A comprehensive full-stack web application that integrates AI models to identify
 - MongoDB
 - Git
 
-### Backend Setup
+### Development Setup
 
-1. **Navigate to backend directory**:
+1. **Clone the repository**:
    ```bash
-   cd backend
+   git clone <repository-url>
+   cd hawk
    ```
 
-2. **Create virtual environment**:
+2. **Run the setup script**:
    ```bash
-   python -m venv venv
-   source venv/bin/activate  # On Windows: venv\Scripts\activate
+   chmod +x scripts/setup.sh
+   ./scripts/setup.sh
    ```
 
-3. **Install dependencies**:
+3. **Start the development environment**:
    ```bash
-   pip install -r requirements.txt
+   # Using Docker Compose (recommended)
+   docker-compose -f docker-compose.dev.yml up
+
+   # Or manually
+   ./start.sh
    ```
 
-4. **Set up MongoDB**:
-   - Install and start MongoDB
-   - Create database: `bomb_threat_db`
-   - Update connection string in `config.py` if needed
+### Manual Setup
 
-5. **Configure environment variables** (optional):
-   ```bash
-   export SECRET_KEY="your-secret-key"
-   export JWT_SECRET_KEY="your-jwt-secret"
-   export MONGODB_URI="mongodb://localhost:27017/bomb_threat_db"
-   ```
+#### Backend Setup
+```bash
+cd backend
+python -m venv venv
+source venv/bin/activate  # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env
+# Edit .env with your configuration
+python run.py
+```
 
-6. **Start the backend server**:
-   ```bash
-   python app.py
-   ```
+#### Frontend Setup
+```bash
+cd frontend
+npm install
+cp .env.example .env
+# Edit .env with your configuration
+npm start
+```
 
-### Frontend Setup
+## 📡 API Documentation
 
-1. **Navigate to frontend directory**:
-   ```bash
-   cd frontend
-   ```
-
-2. **Install dependencies**:
-   ```bash
-   npm install
-   ```
-
-3. **Start the development server**:
-   ```bash
-   npm start
-   ```
-
-## 📡 API Endpoints
-
-### Authentication
-- `POST /api/register` - Register new user
-- `POST /api/login` - User login
-- `POST /api/verify-otp` - Verify phone number OTP
+### Authentication Endpoints
+- `POST /api/auth/register` - Register new user
+- `POST /api/auth/login` - User login
+- `POST /api/auth/verify-otp` - Verify phone number OTP
+- `POST /api/auth/refresh` - Refresh JWT token
 
 ### Threat Management
-- `POST /api/predict-manual` - Manual threat prediction
+- `POST /api/threats/predict` - Manual threat prediction
 - `GET /api/threats` - Get all threats (protected)
-- `PUT /api/threats/<id>/status` - Update threat status (protected)
+- `GET /api/threats/:id` - Get specific threat (protected)
+- `PUT /api/threats/:id/status` - Update threat status (protected)
+- `DELETE /api/threats/:id` - Delete threat (protected)
 
 ### User Management
-- `GET /api/user/profile` - Get user profile (protected)
-- `PUT /api/alerts/toggle` - Update alert preferences (protected)
+- `GET /api/users/profile` - Get user profile (protected)
+- `PUT /api/users/profile` - Update user profile (protected)
+- `PUT /api/users/alerts` - Update alert preferences (protected)
+
+### Alert System
+- `GET /api/alerts` - Get alert history (protected)
+- `POST /api/alerts/test` - Send test alert (protected)
 
 ## 🔧 Configuration
 
-### Backend Configuration (`config.py`)
-- **MongoDB**: Database connection settings
-- **JWT**: Token configuration
-- **AI Model**: Model paths and parameters
-- **Alert System**: Twilio configuration (placeholder)
-- **Data Ingestion**: Scraping intervals and keywords
+### Environment Variables
 
-### Frontend Configuration
-- **API Base URL**: Backend server endpoint
-- **Styling**: TailwindCSS configuration
-- **Components**: All in single App.jsx file
+#### Backend (.env)
+```env
+# Database
+MONGODB_URI=mongodb://localhost:27017/bomb_threat_db
+
+# Authentication
+SECRET_KEY=your-secret-key
+JWT_SECRET_KEY=your-jwt-secret
+JWT_ACCESS_TOKEN_EXPIRES=3600
+
+# AI Models
+AI_MODEL_PATH=../ai_models/bomb_threat_detection/models/bomb_detection_model.h5
+TOKENIZER_PATH=../ai_models/bomb_threat_detection/models/tokenizer.pkl
+
+# Twilio (Alerts)
+TWILIO_ACCOUNT_SID=your-twilio-sid
+TWILIO_AUTH_TOKEN=your-twilio-token
+TWILIO_PHONE_NUMBER=your-twilio-number
+
+# Data Ingestion
+SCRAPING_INTERVAL=300
+KEYWORDS=bomb,threat,explosive,attack
+```
+
+#### Frontend (.env)
+```env
+REACT_APP_API_URL=http://localhost:5000/api
+REACT_APP_WS_URL=ws://localhost:5000/ws
+```
 
 ## 🎯 Usage
 
@@ -143,9 +366,9 @@ A comprehensive full-stack web application that integrates AI models to identify
 
 ## 🔍 AI Model Integration
 
-The system integrates with the existing bomb threat detection model:
-- **Model Path**: `bomb_threat_detection/models/bomb_detection_model.h5`
-- **Tokenizer**: `bomb_threat_detection/models/tokenizer.pkl`
+The system integrates with the bomb threat detection model:
+- **Model Path**: `ai_models/bomb_threat_detection/models/bomb_detection_model.h5`
+- **Tokenizer**: `ai_models/bomb_threat_detection/models/tokenizer.pkl`
 - **Fallback**: Keyword-based detection if model unavailable
 - **Features**: Confidence scoring, severity classification, datetime extraction
 
@@ -176,21 +399,14 @@ The system integrates with the existing bomb threat detection model:
 - **Protected Routes**: Dashboard access requires authentication
 - **Input Validation**: Server-side validation for all inputs
 - **CORS Configuration**: Controlled cross-origin requests
-
-## 🎨 UI/UX Features
-
-- **Cyberpunk Theme**: Dark theme with neon accents
-- **Responsive Design**: Mobile-friendly interface
-- **Real-time Updates**: Live threat monitoring
-- **Interactive Elements**: Hover effects and animations
-- **Loading States**: User feedback during operations
+- **Rate Limiting**: API rate limiting for security
 
 ## 🧪 Testing
 
 ### Backend Testing
 ```bash
 cd backend
-python -m pytest tests/
+python -m pytest tests/ -v
 ```
 
 ### Frontend Testing
@@ -199,12 +415,36 @@ cd frontend
 npm test
 ```
 
+### Integration Testing
+```bash
+# Run full test suite
+./scripts/test.sh
+```
+
 ## 📈 Performance
 
 - **Real-time Processing**: < 2 second response time
 - **Scalable Architecture**: MongoDB for data storage
 - **Efficient Polling**: 30-second dashboard updates
 - **Background Processing**: Separate threads for data ingestion
+- **Caching**: Redis for session and data caching
+
+## 🚀 Deployment
+
+### Docker Deployment
+```bash
+docker-compose up -d
+```
+
+### Kubernetes Deployment
+```bash
+kubectl apply -f infrastructure/kubernetes/
+```
+
+### Manual Deployment
+```bash
+./scripts/deploy.sh
+```
 
 ## 🔮 Future Enhancements
 
@@ -212,23 +452,38 @@ npm test
 - **Advanced AI Models**: Multi-model ensemble predictions
 - **Geographic Mapping**: Threat location visualization
 - **Mobile App**: Native mobile application
-- **API Rate Limiting**: Enhanced security measures
+- **Microservices**: Break down into microservices architecture
+- **Machine Learning Pipeline**: Automated model retraining
+- **Advanced Analytics**: Threat pattern analysis and reporting
 
-## 📝 License
+## 📝 Development Guidelines
 
-This project is developed for educational and demonstration purposes.
+### Code Style
+- **Backend**: Follow PEP 8 Python style guide
+- **Frontend**: Use ESLint and Prettier for code formatting
+- **Commits**: Use conventional commit messages
 
-## 🤝 Contributing
+### Git Workflow
+1. Create feature branch from `main`
+2. Make changes with proper tests
+3. Create pull request for review
+4. Merge after approval
 
-1. Fork the repository
-2. Create a feature branch
-3. Commit your changes
-4. Push to the branch
-5. Create a Pull Request
+### Documentation
+- Update API documentation for new endpoints
+- Add JSDoc comments for complex functions
+- Keep README updated with new features
 
 ## 📞 Support
 
-For support and questions, please contact the development team.
+For support and questions:
+- Create an issue in the repository
+- Contact the development team
+- Check the documentation in `docs/` directory
+
+## 📄 License
+
+This project is developed for educational and demonstration purposes.
 
 ---
 

@@ -19,3 +19,6 @@ Thumbs.db
 # Model files
 *.h5
 *.pkl
+
+venv/
+.venv/
